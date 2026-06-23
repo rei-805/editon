@@ -1,0 +1,1335 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ショパン《スケルツォ第4番 Op.54》エディション研究 (1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Shippori+Mincho+B1:wght@400;600;800&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink:    #0e0d0b;
+      --ink2:   #161410;
+      --ink3:   #1e1c18;
+      --gold:   #c4a060;
+      --gold2:  #ddc080;
+      --cream:  #f2ead8;   /* 少し明るく */
+      --warm:   #d8ccb0;   /* 少し明るく */
+      --muted:  #887868;   /* 少し明るく */
+      --rule:   rgba(196,160,96,0.2);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{
+      background:var(--ink);
+      color:var(--cream);
+      font-family:'Noto Sans JP',sans-serif;
+      font-weight:400;
+      line-height:1.7;
+      overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    /* ── NAV ── */
+    .site-nav{
+      position:fixed;top:0;left:0;right:0;
+      z-index:100;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:0 clamp(1.2rem,4vw,3rem);
+      height:48px;
+      background:rgba(14,13,11,0.85);
+      backdrop-filter:blur(12px);
+      -webkit-backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(196,160,96,0.1);
+      transition:border-color .3s;
+    }
+    .site-nav-brand{
+      font-family:'Cormorant Garamond',serif;font-style:italic;
+      font-size:.72rem;letter-spacing:.16em;
+      color:var(--muted);
+    }
+    .site-nav-links{
+      display:flex;align-items:center;gap:.5rem;
+    }
+    .site-nav-link{
+      width:2rem;height:2rem;
+      display:flex;align-items:center;justify-content:center;
+      color:var(--muted);
+      text-decoration:none;
+      border:1px solid transparent;
+      border-radius:50%;
+      transition:color .2s,border-color .2s,background .2s;
+    }
+    .site-nav-link:hover{
+      color:var(--gold);
+      border-color:var(--rule);
+      background:rgba(196,160,96,0.06);
+    }
+    .site-nav-link svg{width:14px;height:14px;}
+
+    /* heroの上にnavの高さ分余白 */
+    .hero{padding-top:calc(clamp(4rem,10vw,8rem) + 48px);}
+    @media(max-width:540px){
+      .hero{padding-top:calc(4rem + 48px);}
+      .site-nav-brand{display:none;}
+    }
+
+    #cv{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+    /* ── LOADER ── */
+    #loader{
+      position:fixed;inset:0;z-index:999;
+      background:var(--ink);
+      display:flex;align-items:center;justify-content:center;
+      flex-direction:column;gap:1.6rem;
+      transition:opacity 1s ease,visibility 1s ease;
+    }
+    #loader.hide{opacity:0;visibility:hidden;}
+    .ld-clef{font-family:serif;font-size:5rem;color:var(--gold);animation:ldFade 1.8s ease forwards;}
+    @keyframes ldFade{0%{opacity:0;transform:translateY(10px);}50%{opacity:1;transform:translateY(0);}100%{opacity:.6;}}
+    .ld-bar{width:120px;height:1px;background:var(--rule);position:relative;overflow:hidden;}
+    .ld-bar::after{
+      content:'';position:absolute;inset:0;
+      background:linear-gradient(to right,transparent,var(--gold),transparent);
+      animation:sweep 1.1s ease-in-out infinite;
+    }
+    @keyframes sweep{0%{transform:translateX(-100%);}100%{transform:translateX(200%);}}
+
+    /* ── HERO ── */
+    .hero{
+      position:relative;z-index:1;
+      min-height:100svh;
+      display:flex;flex-direction:column;
+      align-items:center;justify-content:center;
+      padding:clamp(4rem,10vw,8rem) clamp(1.5rem,6vw,4rem) clamp(5rem,10vw,9rem);
+      text-align:center;overflow:hidden;
+    }
+    @media(max-width:540px){
+      .hero{
+        min-height:unset;
+        padding:4rem 1.4rem 3.5rem;
+      }
+      .hero-scroll{display:none;}
+    }
+    /* ① 楽譜テクスチャ */
+    .hero-texture{
+      position:absolute;inset:0;
+      pointer-events:none;user-select:none;
+      z-index:0;
+      opacity:.028;
+      background-image:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 18px,
+          rgba(196,160,96,.8) 18px,
+          rgba(196,160,96,.8) 19px,
+          transparent 19px,
+          transparent 28px,
+          rgba(196,160,96,.8) 28px,
+          rgba(196,160,96,.8) 29px,
+          transparent 29px,
+          transparent 38px,
+          rgba(196,160,96,.8) 38px,
+          rgba(196,160,96,.8) 39px,
+          transparent 39px,
+          transparent 48px,
+          rgba(196,160,96,.8) 48px,
+          rgba(196,160,96,.8) 49px,
+          transparent 49px,
+          transparent 58px,
+          rgba(196,160,96,.8) 58px,
+          rgba(196,160,96,.8) 59px,
+          transparent 59px,
+          transparent 110px
+        );
+      background-size:100% 110px;
+      mask-image:radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 75%);
+      -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 75%);
+    }
+
+    .hero-ghost{
+      position:absolute;
+      font-family:'Cormorant Garamond',serif;
+      font-style:italic;font-weight:600;
+      font-size:clamp(8rem,28vw,22rem);
+      line-height:1;color:transparent;
+      -webkit-text-stroke:1px rgba(196,160,96,0.07);
+      user-select:none;pointer-events:none;
+      top:50%;left:50%;
+      transform:translate(-50%,-50%);
+      white-space:nowrap;
+      animation:ghostBreath 10s ease-in-out infinite alternate;
+      z-index:0;
+    }
+    @keyframes ghostBreath{
+      from{opacity:.6;transform:translate(-50%,-50%) scale(1);}
+      to{opacity:1;transform:translate(-50%,-50%) scale(1.03);}
+    }
+    .staff{
+      position:relative;z-index:1;
+      width:clamp(200px,55vw,300px);
+      margin-bottom:2.5rem;
+      opacity:0;animation:fadeUp .7s ease .3s forwards;
+    }
+    .sl{stroke:var(--gold);stroke-width:.8;opacity:0;transition:opacity .45s;}
+    .cg{fill:var(--gold);opacity:0;transition:opacity .6s;font-size:54px;font-family:serif;}
+    .note{transition:opacity .5s ease;}
+
+    .hero-kicker{
+      position:relative;z-index:1;
+      font-family:'Cormorant Garamond',serif;font-style:italic;
+      font-size:clamp(.82rem,2.5vw,.95rem);
+      letter-spacing:.25em;color:var(--gold);
+      margin-bottom:1.2rem;
+      opacity:0;animation:fadeUp .6s ease .7s forwards;
+    }
+    .hero-title{
+      position:relative;z-index:1;
+      font-family:'Shippori Mincho B1',serif;
+      font-size:clamp(1.08rem,3.5vw,1.25rem);
+      font-weight:600;line-height:2;letter-spacing:.1em;
+      color:var(--cream);
+      opacity:0;animation:fadeUp .7s ease .9s forwards;
+      word-break:keep-all;overflow-wrap:anywhere;
+    }
+    .hero-title em{font-style:normal;color:var(--gold2);}
+    @media(max-width:540px){
+      .hero-title br{display:none;}
+      .hero-title{letter-spacing:.06em;line-height:1.85;}
+    }
+    .hero-sep{
+      position:relative;z-index:1;
+      width:1px;height:2.2rem;
+      background:linear-gradient(to bottom,var(--rule),transparent);
+      margin:1.4rem auto;
+      opacity:0;animation:fadeUp .5s ease 1.1s forwards;
+    }
+    .hero-by{
+      position:relative;z-index:1;
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(.85rem,2.2vw,.95rem);
+      letter-spacing:.22em;color:var(--muted);
+      opacity:0;animation:fadeUp .6s ease 1.15s forwards;
+    }
+    .hero-by strong{
+      display:block;
+      font-family:'Shippori Mincho B1',serif;
+      font-size:clamp(1.08rem,2.8vw,1.18rem);font-weight:600;
+      letter-spacing:.18em;color:var(--cream);margin-top:.25rem;
+    }
+    .hero-scroll{
+      position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+      display:flex;flex-direction:column;align-items:center;gap:.5rem;
+      opacity:0;animation:fadeUp .5s ease 1.5s forwards;z-index:2;
+    }
+    .sc-track{width:1px;height:2.8rem;position:relative;overflow:hidden;
+      background:linear-gradient(to bottom,rgba(196,160,96,.3),transparent);}
+    .sc-dot{
+      position:absolute;top:-5px;left:-3px;
+      width:7px;height:7px;border-radius:50%;background:var(--gold);
+      animation:dotFall 1.8s ease-in-out infinite;
+    }
+    @keyframes dotFall{0%{top:-5px;opacity:1;}100%{top:48px;opacity:0;}}
+    .sc-lbl{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.65rem;letter-spacing:.2em;color:var(--muted);}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+    /* ── 配布資料以外を抑える ── */
+    .section--muted{
+      opacity:.7;
+      transition:opacity .3s;
+    }
+    .section--muted:hover{opacity:1;}
+    .section--muted .sec-label{color:rgba(196,160,96,.55);}
+    .section--muted .sec-label::after{background:rgba(196,160,96,.1);}
+
+    /* ── 配布資料：囲み強調 ── */
+    .section--primary{
+      position:relative;
+    }
+    .section--primary::before{
+      content:'';
+      position:absolute;inset:0;
+      background:radial-gradient(ellipse 80% 60% at 50% 50%, rgba(196,160,96,0.07) 0%, transparent 70%);
+      pointer-events:none;z-index:0;
+    }
+    .section--primary .sec-label,
+    .section--primary .dl-header,
+    .section--primary .dl-grid{
+      position:relative;z-index:1;
+    }
+    /* 左右に縦のゴールドライン */
+    .section--primary-inner{
+      position:relative;
+      border-left:1px solid rgba(196,160,96,0.35);
+      border-right:1px solid rgba(196,160,96,0.35);
+      padding-left:1.5rem;
+      padding-right:1.5rem;
+      margin-left:-1.5rem;
+      margin-right:-1.5rem;
+    }
+    @media(min-width:541px){
+      .section--primary-inner{
+        padding-left:2rem;
+        padding-right:2rem;
+        margin-left:-2rem;
+        margin-right:-2rem;
+      }
+    }
+
+    /* ── SECTION ── */
+    /* ③ セクションごとに背景が微妙に変化 */
+    body{
+      background:linear-gradient(
+        to bottom,
+        #0e0d0b 0%,
+        #110f0c 30%,
+        #131108 60%,
+        #141209 100%
+      );
+    }
+    .section{
+      position:relative;z-index:1;
+      max-width:860px;margin:0 auto;
+      padding:clamp(3rem,7vw,5rem) clamp(1.5rem,6vw,4rem);
+      border-top:1px solid var(--rule);
+    }
+    /* セクションごとに微妙に異なる背景 */
+    .section:nth-child(odd){
+      background:rgba(255,255,255,0.012);
+    }
+    .section:nth-child(even){
+      background:rgba(196,160,96,0.018);
+    }
+    .sec-label{
+      font-family:'Cormorant Garamond',serif;font-style:italic;
+      font-size:1.05rem;letter-spacing:.28em;color:var(--gold);
+      text-transform:uppercase;
+      display:flex;align-items:center;gap:.8rem;
+      margin-bottom:2rem;
+    }
+    .sec-label::after{content:'';flex:1;height:1px;background:var(--rule);}
+
+    /* reveal */
+    .reveal{opacity:0;transition:opacity .7s ease,transform .7s ease;}
+    .reveal-left {transform:translateX(-28px);}
+    .reveal-right{transform:translateX( 28px);}
+    .reveal-up   {transform:translateY( 20px);}
+    .reveal.in{opacity:1;transform:translate(0,0);}
+    .d1{transition-delay:.05s;}.d2{transition-delay:.13s;}.d3{transition-delay:.21s;}
+
+    /* ── DOWNLOAD ── */
+    .dl-header{margin-bottom:2rem;}
+    .dl-heading{
+      font-family:'Shippori Mincho B1',serif;
+      font-size:clamp(1.15rem,3vw,1.4rem);font-weight:600;
+      letter-spacing:.08em;color:var(--cream);
+      margin-bottom:.5rem;
+    }
+    .dl-lead{
+      font-size:.88rem;font-weight:400;color:var(--warm);
+      line-height:1.8;letter-spacing:.03em;
+    }
+    .dl-grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+    }
+    @media(max-width:600px){.dl-grid{grid-template-columns:1fr;gap:10px;}}
+
+    .dl-card{
+      display:flex;flex-direction:column;
+      background:var(--ink2);
+      border:1px solid rgba(196,160,96,0.15);
+      border-radius:3px;
+      text-decoration:none;color:inherit;
+      position:relative;overflow:hidden;
+      transition:background .3s,border-color .3s,box-shadow .3s;
+      min-height:180px;
+    }
+    .dl-card:hover{
+      background:var(--ink3);
+      border-color:rgba(196,160,96,0.4);
+      box-shadow:0 6px 28px rgba(0,0,0,0.4);
+    }
+    .dl-card::before{
+      content:'';position:absolute;top:0;left:0;right:0;height:2px;
+      background:linear-gradient(to right,var(--gold),var(--gold2));
+      transform:scaleX(0);transform-origin:left;
+      transition:transform .45s cubic-bezier(.4,0,.2,1);
+    }
+    .dl-card:hover::before{transform:scaleX(1);}
+
+    .dl-card-staff{
+      position:absolute;bottom:0;left:0;right:0;height:60px;
+      pointer-events:none;opacity:.06;transition:opacity .35s;
+    }
+    .dl-card:hover .dl-card-staff{opacity:.12;}
+
+    .dl-ghost{
+      position:absolute;right:.8rem;top:.5rem;
+      font-family:serif;font-size:5rem;line-height:1;
+      color:rgba(196,160,96,.05);
+      pointer-events:none;user-select:none;
+      transition:color .35s,transform .4s;
+    }
+    .dl-card:hover .dl-ghost{color:rgba(196,160,96,.13);transform:scale(1.06) translateY(-3px);}
+
+    .dl-body{padding:1.2rem 1.4rem;flex:1;}
+    .dl-num{
+      font-family:'Cormorant Garamond',serif;font-style:italic;
+      font-size:2rem;font-weight:400;line-height:1;
+      color:rgba(196,160,96,.16);margin-bottom:.6rem;
+      transition:color .3s;
+    }
+    .dl-card:hover .dl-num{color:rgba(196,160,96,.38);}
+    .dl-icon{
+      width:1.8rem;height:1.8rem;
+      border:1px solid var(--rule);border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      color:var(--muted);margin-bottom:.7rem;
+      transition:border-color .25s,color .25s,transform .3s;
+    }
+    .dl-card:hover .dl-icon{border-color:var(--gold);color:var(--gold);transform:rotate(8deg);}
+    .dl-icon svg{width:13px;height:13px;}
+    .dl-name{
+      font-family:'Shippori Mincho B1',serif;
+      font-size:1.02rem;font-weight:600;
+      letter-spacing:.07em;color:var(--cream);margin-bottom:.4rem;
+    }
+    .dl-desc{font-size:.82rem;font-weight:400;color:var(--warm);line-height:1.75;}
+
+    .dl-foot{
+      padding:.9rem 1.6rem;
+      border-top:1px solid rgba(196,160,96,.12);
+      background:rgba(0,0,0,.22);
+      display:flex;align-items:center;justify-content:space-between;
+    }
+    .dl-tag{
+      font-family:'Cormorant Garamond',serif;font-style:italic;
+      font-size:.72rem;letter-spacing:.1em;color:var(--muted);
+    }
+    .dl-open{
+      font-family:'Cormorant Garamond',serif;font-style:italic;
+      font-size:.78rem;letter-spacing:.12em;color:var(--gold);
+      display:inline-flex;align-items:center;gap:.4rem;
+      padding:.28rem .75rem;
+      border:1px solid rgba(196,160,96,.32);border-radius:2px;
+      transition:background .25s,border-color .25s,gap .25s;
+    }
+    .dl-card:hover .dl-open{background:rgba(196,160,96,.1);border-color:var(--gold);gap:.6rem;}
+    .dl-open svg{width:11px;height:11px;transition:transform .3s;}
+    .dl-card:hover .dl-open svg{transform:translate(2px,-2px);}
+
+    /* ── ACCORDION ── */
+    .accordion{display:flex;flex-direction:column;gap:4px;}
+
+    .acc-item{
+      border:1px solid rgba(196,160,96,.15);
+      border-radius:3px;
+      overflow:hidden;
+      background:var(--ink2);
+    }
+
+    .acc-head{
+      width:100%;
+      display:flex;align-items:center;justify-content:space-between;
+      gap:1rem;
+      padding:1.1rem 1.5rem;
+      background:transparent;
+      border:none;cursor:pointer;
+      color:var(--cream);
+      text-align:left;
+      transition:background .2s;
+    }
+    .acc-head:hover{background:rgba(196,160,96,.05);}
+    .acc-item.open .acc-head{background:rgba(196,160,96,.06);}
+
+    .acc-title{
+      display:flex;align-items:center;gap:.75rem;
+      font-family:'Shippori Mincho B1',serif;
+      font-size:.92rem;font-weight:600;letter-spacing:.06em;
+    }
+    .acc-tag{
+      font-family:'Cormorant Garamond',serif;font-style:italic;
+      font-size:.62rem;letter-spacing:.14em;
+      color:var(--gold);
+      border:1px solid rgba(196,160,96,.28);
+      border-radius:2px;padding:.18rem .55rem;
+      background:rgba(196,160,96,.06);
+      white-space:nowrap;flex-shrink:0;
+    }
+
+    .acc-icon{
+      color:var(--muted);flex-shrink:0;
+      transition:transform .35s cubic-bezier(.4,0,.2,1),color .2s;
+    }
+    .acc-icon svg{width:14px;height:14px;display:block;}
+    .acc-item.open .acc-icon{transform:rotate(180deg);color:var(--gold);}
+
+    /* 開閉アニメーション */
+    .acc-body{
+      display:grid;
+      grid-template-rows:0fr;
+      transition:grid-template-rows .38s cubic-bezier(.4,0,.2,1);
+    }
+    .acc-item.open .acc-body{grid-template-rows:1fr;}
+    .acc-inner{
+      overflow:hidden;
+      display:flex;flex-direction:column;gap:3px;
+      padding:0;
+      transition:padding .38s ease;
+    }
+    .acc-item.open .acc-inner{padding:3px 0 4px;}
+
+    /* ── REFERENCE ITEMS ── */
+    .ref-intro{
+      font-size:.88rem;color:var(--warm);line-height:1.85;
+      margin-bottom:1.6rem;
+    }
+    .ref-item{
+      display:grid;
+      grid-template-columns:auto 1fr auto;
+      align-items:center;
+      gap:1.2rem;
+      padding:1.1rem 1.5rem;
+      background:var(--ink);
+      text-decoration:none;color:inherit;
+      position:relative;overflow:hidden;
+      transition:background .25s,border-color .25s;
+      border-left:2px solid transparent;
+    }
+    .ref-item:hover{background:#131109;border-left-color:var(--gold);}
+    .ref-tag{
+      font-family:'Cormorant Garamond',serif;font-style:italic;
+      font-size:.62rem;letter-spacing:.14em;
+      color:var(--gold);
+      border:1px solid rgba(196,160,96,.25);
+      border-radius:2px;padding:.18rem .55rem;
+      background:rgba(196,160,96,.05);
+      white-space:nowrap;
+    }
+    .ref-body{}
+    .ref-name{
+      font-family:'Shippori Mincho B1',serif;
+      font-size:.9rem;font-weight:600;
+      letter-spacing:.05em;color:var(--cream);margin-bottom:.15rem;
+    }
+    .ref-desc{font-size:.75rem;color:var(--muted);line-height:1.6;}
+    .ref-arr{color:rgba(196,160,96,.3);flex-shrink:0;transition:color .25s,transform .25s;}
+    .ref-item:hover .ref-arr{color:var(--gold);transform:translate(2px,-2px);}
+    .ref-arr svg{width:12px;height:12px;}
+
+    @media(max-width:540px){
+      .acc-head{padding:.9rem 1.1rem;}
+      .acc-title{font-size:.85rem;}
+      .ref-item{grid-template-columns:auto 1fr;gap:.8rem;padding:.9rem 1rem;}
+      .ref-arr{display:none;}
+    }
+    .bar-div{
+      position:relative;z-index:1;
+      max-width:860px;margin:0 auto;
+      padding:0 clamp(1.5rem,6vw,4rem);
+      display:flex;align-items:center;gap:1rem;
+    }
+    .bar-div::before,.bar-div::after{content:'';flex:1;height:1px;background:var(--rule);}
+    .bar-div span{font-family:serif;font-size:1.2rem;color:rgba(196,160,96,.3);}
+
+    /* ── REFERENCE LINKS ── */
+    .ref-intro{
+      font-size:.88rem;color:var(--warm);line-height:1.85;
+      margin-bottom:1.8rem;
+    }
+    .ref-list{display:flex;flex-direction:column;gap:8px;}
+
+    .ref-item{
+      display:grid;
+      grid-template-columns:auto 1fr auto;
+      align-items:center;
+      gap:1.2rem;
+      padding:1.2rem 1.5rem;
+      background:var(--ink2);
+      border:1px solid rgba(196,160,96,.12);
+      border-radius:3px;
+      text-decoration:none;color:inherit;
+      position:relative;overflow:hidden;
+      transition:background .25s,border-color .25s;
+    }
+    .ref-item:hover{background:var(--ink3);border-color:rgba(196,160,96,.35);}
+    .ref-item::before{
+      content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
+      background:var(--gold);
+      transform:scaleY(0);transform-origin:bottom;
+      transition:transform .35s cubic-bezier(.4,0,.2,1);
+    }
+    .ref-item:hover::before{transform:scaleY(1);}
+
+    .ref-tag{
+      font-family:'Cormorant Garamond',serif;font-style:italic;
+      font-size:.62rem;letter-spacing:.14em;
+      color:var(--gold);
+      border:1px solid rgba(196,160,96,.25);
+      border-radius:2px;
+      padding:.18rem .55rem;
+      white-space:nowrap;
+      background:rgba(196,160,96,.05);
+    }
+    .ref-body{}
+    .ref-name{
+      font-family:'Shippori Mincho B1',serif;
+      font-size:.92rem;font-weight:600;
+      letter-spacing:.05em;color:var(--cream);
+      margin-bottom:.15rem;
+    }
+    /* ── AI TOOLS ── */
+    .ai-tool{
+      padding:1.4rem 1.5rem;
+      background:var(--ink);
+      border-left:2px solid transparent;
+      transition:border-color .25s,background .25s;
+    }
+    .ai-tool:hover{background:#131109;border-left-color:var(--gold);}
+    .ai-tool+.ai-tool{border-top:1px solid rgba(196,160,96,.08);}
+    .ai-tool-head{margin-bottom:.7rem;}
+    .ai-tool-body{
+      font-size:.82rem;color:var(--warm);
+      line-height:1.85;letter-spacing:.03em;
+    }
+
+    /* ── AI COMPARE ── */
+    .ai-compare{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:3px;background:var(--rule);
+      padding:3px 0 4px;
+    }
+    @media(max-width:600px){.ai-compare{grid-template-columns:1fr;}}
+
+    .ai-compare-card{
+      background:var(--ink);
+      padding:1.5rem 1.4rem;
+      display:flex;flex-direction:column;gap:.6rem;
+      transition:background .25s;
+    }
+    .ai-compare-card:hover{background:#131109;}
+    .ai-compare-best{
+      background:rgba(196,160,96,.06);
+      border-top:2px solid var(--gold);
+    }
+    .ai-compare-best:hover{background:rgba(196,160,96,.09);}
+
+    .ai-compare-name{
+      font-family:'Shippori Mincho B1',serif;
+      font-size:1rem;font-weight:600;
+      letter-spacing:.08em;color:var(--cream);
+    }
+    .ai-compare-badge{
+      display:inline-block;
+      font-family:'Cormorant Garamond',serif;font-style:italic;
+      font-size:.65rem;letter-spacing:.14em;
+      color:var(--gold);
+      border:1px solid rgba(196,160,96,.3);
+      border-radius:2px;padding:.15rem .55rem;
+      background:rgba(196,160,96,.08);
+      align-self:flex-start;
+    }
+    .ai-compare-badge--sub{
+      color:var(--muted);
+      border-color:rgba(136,120,104,.25);
+      background:transparent;
+    }
+    .ai-compare-desc{
+      font-size:.75rem;color:var(--muted);
+      line-height:1.7;
+    }
+
+    /* ── AI BANNER ── */
+    .ai-banner{
+      border:1px solid var(--rule);
+      padding:2rem 2.4rem;
+      display:flex;align-items:center;justify-content:space-between;
+      gap:2rem;flex-wrap:wrap;
+      background:var(--ink2);
+      position:relative;overflow:hidden;
+    }
+    .ai-banner::before{
+      content:'';position:absolute;top:0;left:0;right:0;height:1px;
+      background:linear-gradient(to right,transparent,var(--gold),transparent);
+    }
+    .ai-banner-title{
+      font-family:'Shippori Mincho B1',serif;
+      font-size:1rem;font-weight:600;
+      letter-spacing:.07em;color:var(--cream);margin-bottom:.35rem;
+    }
+    .ai-banner-sub{
+      font-size:.8rem;color:var(--muted);line-height:1.8;
+    }
+    .ai-banner-btn{
+      display:inline-flex;align-items:center;gap:.6rem;
+      padding:.75rem 1.7rem;border:1px solid var(--gold);
+      color:var(--gold2);
+      font-family:'Cormorant Garamond',serif;font-style:italic;
+      font-size:.92rem;letter-spacing:.16em;
+      text-decoration:none;white-space:nowrap;flex-shrink:0;
+      position:relative;overflow:hidden;transition:color .3s;
+    }
+    .ai-banner-btn::before{
+      content:'';position:absolute;inset:0;background:var(--gold);
+      transform:translateX(-101%);transition:transform .38s cubic-bezier(.4,0,.2,1);
+    }
+    .ai-banner-btn:hover{color:var(--ink);}
+    .ai-banner-btn:hover::before{transform:translateX(0);}
+    .ai-banner-btn span,.ai-banner-btn svg{position:relative;z-index:1;}
+    .ai-banner-btn svg{width:12px;height:12px;transition:transform .3s;}
+    .ai-banner-btn:hover svg{transform:translate(3px,-3px);}
+    @media(max-width:540px){
+      .ai-banner{flex-direction:column;align-items:flex-start;gap:1.2rem;padding:1.6rem 1.4rem;}
+      .ai-banner-btn{width:100%;justify-content:center;}
+    }
+
+    /* ── CONTACT COMBINED ── */
+    .contact-combined{
+      display:grid;
+      grid-template-columns:1fr auto 1fr;
+      gap:2rem;
+      align-items:start;
+    }
+    @media(max-width:640px){
+      .contact-combined{grid-template-columns:1fr;gap:1.5rem;}
+      .contact-divider{display:none;}
+    }
+    .contact-combined-title{
+      font-family:'Shippori Mincho B1',serif;
+      font-size:.92rem;font-weight:600;
+      letter-spacing:.07em;color:var(--cream);
+      margin-bottom:.5rem;
+    }
+    .contact-combined-desc{
+      font-size:.82rem;color:var(--warm);line-height:1.7;
+    }
+    .contact-divider{
+      width:1px;
+      background:var(--rule);
+      align-self:stretch;
+      margin-top:.5rem;
+    }
+    .contact-links-block{overflow:hidden;}
+    .contact-links-block .contact-grid{
+      grid-template-columns:1fr;
+      gap:3px;
+    }
+
+    /* ── FEEDBACK ── */
+    .feedback{
+      border:1px solid var(--rule);
+      padding:2.2rem 2.4rem;
+      display:flex;align-items:center;justify-content:space-between;
+      gap:2rem;flex-wrap:wrap;
+      background:var(--ink2);
+      position:relative;overflow:hidden;
+    }
+    .feedback::before{
+      content:'';position:absolute;top:0;left:0;right:0;height:1px;
+      background:linear-gradient(to right,transparent,var(--gold),transparent);
+    }
+    .feedback::after{
+      content:'';position:absolute;inset:0;
+      background:linear-gradient(to right,rgba(196,160,96,.04),transparent);
+      opacity:0;transition:opacity .4s;pointer-events:none;
+    }
+    .feedback:hover::after{opacity:1;}
+    .feedback-copy p:first-child{
+      font-family:'Shippori Mincho B1',serif;
+      font-size:1.02rem;font-weight:600;letter-spacing:.07em;color:var(--cream);margin-bottom:.38rem;
+    }
+    .feedback-copy p:last-child{font-size:.85rem;font-weight:400;color:var(--warm);line-height:1.8;}
+    .feedback-btn{
+      display:inline-flex;align-items:center;gap:.6rem;
+      padding:.78rem 1.7rem;border:1px solid var(--gold);
+      color:var(--gold2);
+      font-family:'Cormorant Garamond',serif;font-style:italic;
+      font-size:.92rem;letter-spacing:.16em;
+      text-decoration:none;white-space:nowrap;flex-shrink:0;
+      position:relative;overflow:hidden;transition:color .3s;
+    }
+    .feedback-btn::before{
+      content:'';position:absolute;inset:0;background:var(--gold);
+      transform:translateX(-101%);transition:transform .38s cubic-bezier(.4,0,.2,1);
+    }
+    .feedback-btn:hover{color:var(--ink);}
+    .feedback-btn:hover::before{transform:translateX(0);}
+    .feedback-btn span,.feedback-btn svg{position:relative;z-index:1;}
+    .feedback-btn svg{width:12px;height:12px;transition:transform .3s;}
+    .feedback-btn:hover svg{transform:translate(3px,-3px);}
+
+    /* ── CONTACT ── */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    @media(max-width:500px){.contact-grid{grid-template-columns:1fr;}}
+
+    .contact-card{
+      display:flex;align-items:center;gap:1.3rem;
+      padding:1.6rem 1.8rem;
+      background:var(--ink2);
+      border:1px solid rgba(196,160,96,.12);
+      border-radius:3px;
+      text-decoration:none;color:inherit;
+      position:relative;overflow:hidden;
+      transition:background .25s,border-color .25s;
+    }
+    .contact-card:hover{background:var(--ink3);border-color:rgba(196,160,96,.35);}
+    .contact-card::after{
+      content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+      background:linear-gradient(to right,var(--gold),var(--gold2));
+      transform:scaleX(0);transform-origin:left;transition:transform .38s ease;
+    }
+    .contact-card:hover::after{transform:scaleX(1);}
+    .contact-ico{
+      width:3rem;height:3rem;flex-shrink:0;
+      border:1px solid var(--rule);border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      color:var(--gold);transition:border-color .25s,transform .35s;
+    }
+    .contact-card:hover .contact-ico{border-color:var(--gold);transform:scale(1.08);}
+    .contact-ico svg{width:17px;height:17px;}
+    .contact-lbl{
+      font-family:'Cormorant Garamond',serif;font-style:italic;
+      font-size:.72rem;letter-spacing:.18em;color:var(--muted);margin-bottom:.3rem;
+    }
+    .contact-val{font-size:.9rem;font-weight:400;color:var(--cream);}
+
+    /* ── FOOTER ── */
+    .footer{
+      position:relative;z-index:1;border-top:1px solid var(--rule);
+      padding:2rem clamp(1.5rem,6vw,4rem);
+      display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;
+    }
+    .footer-l{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.82rem;letter-spacing:.14em;color:var(--muted);}
+    .footer-r{font-size:.7rem;color:var(--muted);text-align:right;line-height:1.9;}
+
+    /* ── スマホ ── */
+    @media(max-width:540px){
+      .section{padding:2.5rem 1.2rem;}
+      .sec-label{font-size:.88rem;letter-spacing:.2em;}
+      .dl-lead,.ref-intro{font-size:.82rem;}
+      .dl-grid{grid-template-columns:1fr;gap:10px;}
+      .dl-card{min-height:auto;}
+      .dl-body{padding:1.3rem 1.2rem;}
+      .dl-num{font-size:2rem;margin-bottom:.6rem;}
+      .dl-name{font-size:.97rem;}
+      .dl-desc{font-size:.78rem;}
+      .dl-foot{padding:.75rem 1.2rem;}
+      .dl-open{font-size:.72rem;padding:.22rem .55rem;}
+      .ref-item{grid-template-columns:auto 1fr;gap:.8rem;padding:1rem 1.1rem;}
+      .ref-arr{display:none;}
+      .ref-name{font-size:.88rem;}
+      .feedback{padding:1.6rem 1.4rem;flex-direction:column;align-items:flex-start;gap:1.2rem;}
+      .feedback-copy p:first-child{font-size:.95rem;}
+      .feedback-btn{width:100%;justify-content:center;}
+      .contact-grid{grid-template-columns:1fr;}
+      .contact-card{padding:1.2rem 1.3rem;}
+      .contact-val{font-size:.85rem;}
+      .footer{flex-direction:column;align-items:flex-start;gap:.5rem;padding:1.5rem 1.2rem;}
+      .footer-r{text-align:left;}
+      .bar-div{padding:0 1.2rem;}
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      .reveal,.staff,.hero-kicker,.hero-title,.hero-sep,.hero-by,
+      .hero-scroll,.ld-clef,.sc-dot,.ld-bar::after,.hero-ghost
+      {animation:none;opacity:1;transform:none;}
+      .sl,.cg,.note{opacity:1;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav class="site-nav">
+  <span class="site-nav-brand">村越玲太 · Édition Research</span>
+  <div class="site-nav-links">
+    <a href="mailto:mrks85pf@outlook.jp" class="site-nav-link" aria-label="メール">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+        <rect x="1.5" y="3.5" width="13" height="9" rx="1"/>
+        <path d="M1.5 4.5l6.5 4.5 6.5-4.5"/>
+      </svg>
+    </a>
+    <a href="https://www.facebook.com/mrks85reita" target="_blank" rel="noopener" class="site-nav-link" aria-label="Facebook">
+      <svg viewBox="0 0 16 16" fill="currentColor">
+        <path d="M14 1H2a1 1 0 00-1 1v12a1 1 0 001 1h6.5v-5.5H7V7h1.5V5.5C8.5 4 9.5 3 11 3h2v2.5h-1.5c-.3 0-.5.2-.5.5V7H13l-.5 2.5H11V15H14a1 1 0 001-1V2a1 1 0 00-1-1z"/>
+      </svg>
+    </a>
+  </div>
+</nav>
+
+<div id="loader">
+  <div class="ld-clef">𝄞</div>
+  <div class="ld-bar"></div>
+</div>
+
+<canvas id="cv"></canvas>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-texture" aria-hidden="true"></div>
+  <div class="hero-ghost" aria-hidden="true">Op.54</div>
+
+  <svg class="staff" viewBox="0 0 300 68" aria-hidden="true">
+    <line class="sl" x1="32" y1="16" x2="300" y2="16"/>
+    <line class="sl" x1="32" y1="26" x2="300" y2="26"/>
+    <line class="sl" x1="32" y1="36" x2="300" y2="36"/>
+    <line class="sl" x1="32" y1="46" x2="300" y2="46"/>
+    <line class="sl" x1="32" y1="56" x2="300" y2="56"/>
+    <text class="cg" x="2" y="63">𝄞</text>
+    <g class="note n1" opacity="0">
+      <ellipse cx="90"  cy="52" rx="5.5" ry="3.8" transform="rotate(-15 90 52)"  fill="#c4a060"/>
+      <line x1="95"  y1="52" x2="95"  y2="22" stroke="#c4a060" stroke-width="1.3"/>
+    </g>
+    <g class="note n2" opacity="0">
+      <ellipse cx="148" cy="46" rx="5.5" ry="3.8" transform="rotate(-15 148 46)" fill="#c4a060"/>
+      <line x1="153" y1="46" x2="153" y2="16" stroke="#c4a060" stroke-width="1.3"/>
+    </g>
+    <g class="note n3" opacity="0">
+      <ellipse cx="206" cy="41" rx="5.5" ry="3.8" transform="rotate(-15 206 41)" fill="#c4a060"/>
+      <line x1="211" y1="41" x2="211" y2="11" stroke="#c4a060" stroke-width="1.3"/>
+      <path d="M211 11 Q226 18 218 28" fill="none" stroke="#c4a060" stroke-width="1.3"/>
+    </g>
+    <g class="note n4" opacity="0">
+      <ellipse cx="258" cy="36" rx="5.5" ry="3.8" transform="rotate(-15 258 36)" fill="#c4a060"/>
+      <line x1="263" y1="36" x2="263" y2="6"  stroke="#c4a060" stroke-width="1.3"/>
+      <path d="M263 6  Q278 13 270 23" fill="none" stroke="#c4a060" stroke-width="1.3"/>
+    </g>
+  </svg>
+
+  <p class="hero-kicker">発表資料ポータル · Édition Research</p>
+  <h1 class="hero-title">
+    ショパン<em>《スケルツォ第4番 Op.54》</em>をめぐる<br>エディション研究&thinsp;(1)
+  </h1>
+  <div class="hero-sep" aria-hidden="true"></div>
+  <div class="hero-by">
+    Presented by
+    <strong>村越玲太</strong>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="sc-track"><div class="sc-dot"></div></div>
+    <span class="sc-lbl">scroll</span>
+  </div>
+</section>
+
+<!-- ══ DOWNLOADS ══ -->
+<section class="section section--primary">
+  <div class="section--primary-inner">
+  <p class="sec-label reveal reveal-up">配布資料</p>
+  <div class="dl-header reveal reveal-up">
+    <p class="dl-heading">資料はこちらから閲覧できます</p>
+    <p class="dl-lead">各カードをタップして開いてください。</p>
+  </div>
+
+  <div class="dl-grid">
+    <a href="https://www.dropbox.com/scl/fi/3un0bt5bu026ppx835x3p/.pdf?rlkey=6ep6iodi406epldhboujm0wvx&st=oynvo7tl&dl=0"
+       target="_blank" rel="noopener" class="dl-card">
+      <svg class="dl-card-staff" viewBox="0 0 300 60" preserveAspectRatio="none">
+        <line x1="0" y1="10" x2="300" y2="10" stroke="#c4a060" stroke-width=".8"/>
+        <line x1="0" y1="22" x2="300" y2="22" stroke="#c4a060" stroke-width=".8"/>
+        <line x1="0" y1="34" x2="300" y2="34" stroke="#c4a060" stroke-width=".8"/>
+        <line x1="0" y1="46" x2="300" y2="46" stroke="#c4a060" stroke-width=".8"/>
+        <line x1="0" y1="58" x2="300" y2="58" stroke="#c4a060" stroke-width=".8"/>
+      </svg>
+      <div class="dl-ghost" aria-hidden="true">𝄞</div>
+      <div class="dl-body">
+        <div class="dl-num" aria-hidden="true">01</div>
+        <div class="dl-icon">
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M2 1h7l3 3v9H2V1z"/><path d="M9 1v3h3"/><path d="M4 8h6M4 11h3"/>
+          </svg>
+        </div>
+        <p class="dl-name">発表スライド資料</p>
+        <p class="dl-desc">発表スライドのPDFです。</p>
+      </div>
+      <div class="dl-foot">
+        <span class="dl-tag">PDF · Slides</span>
+        <span class="dl-open">開く <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10L10 2M10 2H5M10 2V7"/></svg></span>
+      </div>
+    </a>
+
+    <a href="https://www.dropbox.com/scl/fi/85jrvz5kwom398c4jmosh/.pdf?rlkey=1kbd5di3rkyayq5xs8qau9s4n&st=xj8b2nem&dl=0"
+       target="_blank" rel="noopener" class="dl-card">
+      <svg class="dl-card-staff" viewBox="0 0 300 60" preserveAspectRatio="none">
+        <line x1="0" y1="10" x2="300" y2="10" stroke="#c4a060" stroke-width=".8"/>
+        <line x1="0" y1="22" x2="300" y2="22" stroke="#c4a060" stroke-width=".8"/>
+        <line x1="0" y1="34" x2="300" y2="34" stroke="#c4a060" stroke-width=".8"/>
+        <line x1="0" y1="46" x2="300" y2="46" stroke="#c4a060" stroke-width=".8"/>
+        <line x1="0" y1="58" x2="300" y2="58" stroke="#c4a060" stroke-width=".8"/>
+      </svg>
+      <div class="dl-ghost" aria-hidden="true">♩</div>
+      <div class="dl-body">
+        <div class="dl-num" aria-hidden="true">02</div>
+        <div class="dl-icon">
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4">
+            <rect x="1" y="1" width="12" height="12" rx="1"/><path d="M4 5h6M4 8h6M4 11h3"/>
+          </svg>
+        </div>
+        <p class="dl-name">配布資料（レジュメ）</p>
+        <p class="dl-desc">配布資料のPDFです。</p>
+      </div>
+      <div class="dl-foot">
+        <span class="dl-tag">PDF · Résumé</span>
+        <span class="dl-open">開く <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10L10 2M10 2H5M10 2V7"/></svg></span>
+      </div>
+    </a>
+
+    <a href="https://www.dropbox.com/scl/fi/863sal8jrtwagunqcijnn/.pdf?rlkey=5s035x3142ys4h5wt7xuk6lzm&st=7ibqz3ru&dl=0"
+       target="_blank" rel="noopener" class="dl-card">
+      <svg class="dl-card-staff" viewBox="0 0 300 60" preserveAspectRatio="none">
+        <line x1="0" y1="10" x2="300" y2="10" stroke="#c4a060" stroke-width=".8"/>
+        <line x1="0" y1="22" x2="300" y2="22" stroke="#c4a060" stroke-width=".8"/>
+        <line x1="0" y1="34" x2="300" y2="34" stroke="#c4a060" stroke-width=".8"/>
+        <line x1="0" y1="46" x2="300" y2="46" stroke="#c4a060" stroke-width=".8"/>
+        <line x1="0" y1="58" x2="300" y2="58" stroke="#c4a060" stroke-width=".8"/>
+      </svg>
+      <div class="dl-ghost" aria-hidden="true">𝄢</div>
+      <div class="dl-body">
+        <div class="dl-num" aria-hidden="true">03</div>
+        <div class="dl-icon">
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M1 2h12v10H1z"/><path d="M1 6h12M5 2v10"/>
+          </svg>
+        </div>
+        <p class="dl-name">参考資料</p>
+        <p class="dl-desc">構成音に関わるヴァリアントの原資料集です。</p>
+      </div>
+      <div class="dl-foot">
+        <span class="dl-tag">PDF · Reference</span>
+        <span class="dl-open">開く <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10L10 2M10 2H5M10 2V7"/></svg></span>
+      </div>
+    </a>
+  </div>
+  </div><!-- /section--primary-inner -->
+</section>
+
+<div class="bar-div" aria-hidden="true"><span>𝄁</span></div>
+
+<!-- ══ REFERENCE ══ -->
+<section class="section section--muted">
+  <p class="sec-label reveal reveal-up">参照資料</p>
+  <p class="ref-intro reveal reveal-up">発表で参照したデジタルアーカイブ・データベースへのリンクです。</p>
+
+  <div class="accordion reveal reveal-up">
+
+    <!-- グループ1: OCVE のみ -->
+    <div class="acc-item">
+      <button class="acc-head" aria-expanded="false">
+        <span class="acc-title">
+          <span class="acc-tag">原資料</span>
+          ショパン自筆譜・初版アーカイブ
+        </span>
+        <span class="acc-icon" aria-hidden="true">
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4l4 4 4-4"/></svg>
+        </span>
+      </button>
+      <div class="acc-body">
+        <div class="acc-inner">
+
+          <a href="https://chopinonline.ac.uk/ocve/browse/" target="_blank" rel="noopener" class="ref-item">
+            <span class="ref-tag">OCVE</span>
+            <div class="ref-body">
+              <p class="ref-name">Online Chopin Variorum Edition</p>
+              <p class="ref-desc">ショパン作品の自筆譜・初版をデジタルで比較閲覧できるケンブリッジ大学のアーカイブ。</p>
+            </div>
+            <div class="ref-arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10L10 2M10 2H5M10 2V7"/></svg></div>
+          </a>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- グループ2: その他データベース5つ -->
+    <div class="acc-item">
+      <button class="acc-head" aria-expanded="false">
+        <span class="acc-title">
+          <span class="acc-tag">データベース</span>
+          楽譜所蔵・検索データベース
+        </span>
+        <span class="acc-icon" aria-hidden="true">
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4l4 4 4-4"/></svg>
+        </span>
+      </button>
+      <div class="acc-body">
+        <div class="acc-inner">
+
+          <a href="https://gallica.bnf.fr/" target="_blank" rel="noopener" class="ref-item">
+            <span class="ref-tag">Gallica</span>
+            <div class="ref-body">
+              <p class="ref-name">Gallica — Bibliothèque nationale de France</p>
+              <p class="ref-desc">フランス国立図書館が公開するデジタルライブラリ。ショパンのパリ初版譜を含む19世紀フランス音楽出版物を広く収録。</p>
+            </div>
+            <div class="ref-arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10L10 2M10 2H5M10 2V7"/></svg></div>
+          </a>
+
+          <a href="https://www.digitale-sammlungen.de/" target="_blank" rel="noopener" class="ref-item">
+            <span class="ref-tag">MDZ</span>
+            <div class="ref-body">
+              <p class="ref-name">Bayerische Staatsbibliothek, Digitale Sammlungen / Münchener Digitalisierungszentrum</p>
+              <p class="ref-desc">バイエルン州立図書館のデジタルアーカイブ。ドイツ語圏の初版譜・写本類を含む膨大な歴史的資料を公開。</p>
+            </div>
+            <div class="ref-arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10L10 2M10 2H5M10 2V7"/></svg></div>
+          </a>
+
+          <a href="https://polona.pl/" target="_blank" rel="noopener" class="ref-item">
+            <span class="ref-tag">Polona</span>
+            <div class="ref-body">
+              <p class="ref-name">Polona — Biblioteka Narodowa</p>
+              <p class="ref-desc">ポーランド国立図書館が運営するデジタルアーカイブ。ショパン直筆資料や19世紀ポーランド音楽関連文献を収録。</p>
+            </div>
+            <div class="ref-arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10L10 2M10 2H5M10 2V7"/></svg></div>
+          </a>
+
+          <a href="https://rism.online/" target="_blank" rel="noopener" class="ref-item">
+            <span class="ref-tag">RISM</span>
+            <div class="ref-body">
+              <p class="ref-name">Répertoire International des Sources Musicales — RISM Online</p>
+              <p class="ref-desc">世界各地の図書館・文書館が所蔵する音楽資料を横断検索できる国際目録データベース。</p>
+            </div>
+            <div class="ref-arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10L10 2M10 2H5M10 2V7"/></svg></div>
+          </a>
+
+          <a href="https://imslp.org/" target="_blank" rel="noopener" class="ref-item">
+            <span class="ref-tag">IMSLP</span>
+            <div class="ref-body">
+              <p class="ref-name">IMSLP / Petrucci Music Library</p>
+              <p class="ref-desc">著作権消滅楽譜を無償で公開する国際楽譜ライブラリ。複数エディションの比較閲覧が可能。</p>
+            </div>
+            <div class="ref-arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10L10 2M10 2H5M10 2V7"/></svg></div>
+          </a>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="bar-div" aria-hidden="true"><span>𝄁</span></div>
+
+<!-- ══ CONTACT ══ -->
+<section class="section section--muted">
+  <p class="sec-label reveal reveal-up">ご質問・連絡先</p>
+
+  <div class="contact-combined reveal reveal-up">
+    <div class="contact-form-block">
+      <p class="contact-combined-title">フォームで質問する</p>
+      <p class="contact-combined-desc">研究内容やエディション比較に関するご質問・コメントをお気軽にどうぞ。</p>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSchvE95ERPGlykLxtBkcgXsjfdSuEGehRxZv2aUIgf4PNAX4w/viewform"
+         target="_blank" rel="noopener" class="feedback-btn" style="margin-top:1rem;display:inline-flex;">
+        <span>フォームを開く</span>
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M2 10L10 2M10 2H5M10 2V7"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="contact-divider" aria-hidden="true"></div>
+
+    <div class="contact-links-block">
+      <p class="contact-combined-title">直接連絡する</p>
+      <div class="contact-grid" style="margin-top:.8rem;">
+        <a href="mailto:mrks85pf@outlook.jp" class="contact-card">
+          <div class="contact-ico">
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4">
+              <rect x="2" y="4" width="14" height="10" rx="1"/><path d="M2 5.5l7 5 7-5"/>
+            </svg>
+          </div>
+          <div>
+            <p class="contact-lbl">Email</p>
+            <p class="contact-val">mrks85pf@outlook.jp</p>
+          </div>
+        </a>
+        <a href="https://www.facebook.com/mrks85reita" target="_blank" rel="noopener" class="contact-card">
+          <div class="contact-ico">
+            <svg viewBox="0 0 18 18" fill="currentColor">
+              <path d="M16 2H2a1 1 0 00-1 1v12a1 1 0 001 1h7.5v-5.5H7.5V8H9.5V6.5C9.5 5 10.4 4 12 4h2v2.5h-1.5c-.3 0-.5.2-.5.5V8h2l-.5 2.5H12V16H16a1 1 0 001-1V3a1 1 0 00-1-1z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="contact-lbl">Facebook</p>
+            <p class="contact-val">Facebookで繋がる</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ AI ══ -->
+<div class="bar-div" aria-hidden="true"><span>𝄁</span></div>
+
+<section class="section section--muted">
+  <p class="sec-label reveal reveal-up">AI を研究に活かす</p>
+  <div class="ai-banner reveal reveal-up" style="padding:1.4rem 1.8rem;">
+    <div class="ai-banner-text">
+      <p class="ai-banner-title" style="font-size:.9rem;">生成AIを研究にどう活かしたか、事例とツール比較をまとめています。</p>
+    </div>
+    <a href="ai.html" target="_blank" rel="noopener" class="ai-banner-btn" style="padding:.55rem 1.2rem;font-size:.82rem;">
+      <span>読む</span>
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M2 10L10 2M10 2H5M10 2V7"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <span class="footer-l">𝄞 &ensp;村越玲太 · Édition Research</span>
+  <div class="footer-r">
+    © 2026 Reita Murakoshi<br>
+    <span style="font-size:.6rem;color:rgba(112,96,80,.6)">楽譜画像・PDF資料の無断転載を禁じます。</span>
+  </div>
+</footer>
+
+<script>
+/* ── LOADER ── */
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('hide'), 1000);
+});
+
+/* ── CANVAS: 波打つ五線 + 流れる音符 ── */
+(function(){
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d');
+  let W, H, T = 0;
+  function resize(){ W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const STAVES = Array.from({length:6}, (_,i) => ({
+    baseY: H * (.08 + i * .16),
+    x:    -W * (1 + Math.random()),
+    spd:   .55 + Math.random() * .45,
+    amp:   6   + Math.random() * 10,
+    freq:  .004 + Math.random() * .004,
+    phase: Math.random() * Math.PI * 2,
+    alpha: .028 + Math.random() * .032,
+    gap:   9   + Math.random() * 3,
+  }));
+
+  const NOTES = Array.from({length:18}, () => ({
+    stave: Math.floor(Math.random() * STAVES.length),
+    xOff:  Math.random() * W * 2,
+    line:  Math.floor(Math.random() * 5),
+    type:  Math.random() > .4 ? 'quarter' : 'eighth',
+    alpha: .04 + Math.random() * .05,
+    size:  4.5 + Math.random() * 2,
+  }));
+
+  function drawNote(x, y, type, alpha, size){
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = ctx.strokeStyle = '#c4a060';
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.ellipse(x, y, size, size * .68, -0.25, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(x + size * .9, y);
+    ctx.lineTo(x + size * .9, y - size * 4);
+    ctx.stroke();
+    if(type === 'eighth'){
+      ctx.beginPath();
+      ctx.moveTo(x + size * .9, y - size * 4);
+      ctx.bezierCurveTo(
+        x + size * 3.4, y - size * 3,
+        x + size * 2.4, y - size * 1.5,
+        x + size * 1.4, y - size * 1.8
+      );
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    T++;
+    STAVES.forEach((s, si) => {
+      s.x += s.spd * (1 + .3 * Math.sin(T * .008 + si));
+      if(s.x > W * .6){ s.x = -W * 1.6; s.baseY = Math.random() * H * .88 + H * .06; }
+      for(let li = 0; li < 5; li++){
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(196,160,96,${s.alpha})`;
+        ctx.lineWidth = .75;
+        let started = false;
+        for(let px = s.x; px < s.x + W * 2.4; px += 4){
+          const wave = s.amp * Math.sin(px * s.freq + s.phase + T * .012);
+          const py = s.baseY + li * s.gap + wave;
+          if(!started){ ctx.moveTo(px, py); started = true; }
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+      NOTES.forEach(n => {
+        if(n.stave !== si) return;
+        const nx = s.x + n.xOff;
+        if(nx < -30 || nx > W + 30) return;
+        const wave = s.amp * Math.sin(nx * s.freq + s.phase + T * .012);
+        const ny = s.baseY + n.line * s.gap + wave;
+        drawNote(nx, ny, n.type, n.alpha, n.size);
+      });
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ── ACCORDION ── */
+document.querySelectorAll('.acc-head').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.acc-item');
+    const isOpen = item.classList.contains('open');
+    // 同じアコーディオン内の他を閉じる
+    item.closest('.accordion').querySelectorAll('.acc-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.acc-head').setAttribute('aria-expanded','false');
+    });
+    if(!isOpen){
+      item.classList.add('open');
+      btn.setAttribute('aria-expanded','true');
+    }
+  });
+});
+
+/* ── 五線 & 音符フェードイン ── */
+document.querySelectorAll('.sl').forEach((ln,i) =>
+  setTimeout(() => ln.style.opacity='1', 320+i*90)
+);
+setTimeout(() => document.querySelector('.cg').style.opacity='1', 830);
+['.n1','.n2','.n3','.n4'].forEach((sel,i) => {
+  const el = document.querySelector(sel);
+  if(el) setTimeout(() => el.style.opacity='1', 1050+i*170);
+});
+
+/* ── SCROLL REVEAL ── */
+const cards = document.querySelectorAll('.dl-card');
+const dirs  = ['translateX(-30px)','translateY(20px)','translateX(30px)'];
+cards.forEach((card,i) => {
+  card.style.cssText += `opacity:0;transform:${dirs[i%3]};
+    transition:opacity .7s ease ${.06+i*.13}s,transform .7s ease ${.06+i*.13}s;`;
+});
+const ioCard = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.style.opacity='1';
+      e.target.style.transform='translate(0,0)';
+      ioCard.unobserve(e.target);
+    }
+  });
+},{threshold:.1});
+cards.forEach(el => ioCard.observe(el));
+
+const ioRev = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add('in'); ioRev.unobserve(e.target); }
+  });
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el => ioRev.observe(el));
+</script>
+</body>
+</html>

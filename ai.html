@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI を研究に活かす | 村越玲太</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Shippori+Mincho+B1:wght@400;600;800&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink:   #0e0d0b;
+      --ink2:  #161410;
+      --ink3:  #1e1c18;
+      --gold:  #c4a060;
+      --gold2: #ddc080;
+      --cream: #f2ead8;
+      --warm:  #d8ccb0;
+      --muted: #887868;
+      --rule:  rgba(196,160,96,0.2);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{
+      background:var(--ink);
+      color:var(--cream);
+      font-family:'Noto Sans JP',sans-serif;
+      font-weight:400;line-height:1.7;
+      overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    #cv{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+    /* ── HEADER ── */
+    .page-header{
+      position:relative;z-index:1;
+      padding:clamp(3rem,8vw,5rem) clamp(1.5rem,6vw,4rem) clamp(2rem,5vw,3.5rem);
+      border-bottom:1px solid var(--rule);
+      max-width:860px;margin:0 auto;
+    }
+    .back-link{
+      display:inline-flex;align-items:center;gap:.5rem;
+      font-family:'Cormorant Garamond',serif;font-style:italic;
+      font-size:.78rem;letter-spacing:.18em;color:var(--muted);
+      text-decoration:none;margin-bottom:2rem;
+      transition:color .2s;
+    }
+    .back-link:hover{color:var(--gold);}
+    .back-link svg{width:12px;height:12px;}
+
+    .page-kicker{
+      font-family:'Cormorant Garamond',serif;font-style:italic;
+      font-size:clamp(.75rem,1.5vw,.85rem);
+      letter-spacing:.3em;color:var(--gold);
+      margin-bottom:.8rem;
+    }
+    .page-title{
+      font-family:'Shippori Mincho B1',serif;
+      font-size:clamp(1.4rem,4vw,2rem);
+      font-weight:600;line-height:1.6;letter-spacing:.1em;
+      color:var(--cream);margin-bottom:1rem;
+    }
+    .page-lead{
+      font-size:.92rem;color:var(--warm);
+      line-height:1.9;max-width:560px;
+    }
+
+    /* ── SECTION ── */
+    .section{
+      position:relative;z-index:1;
+      max-width:860px;margin:0 auto;
+      padding:clamp(3rem,6vw,4.5rem) clamp(1.5rem,6vw,4rem);
+      border-top:1px solid var(--rule);
+    }
+    .sec-label{
+      font-family:'Cormorant Garamond',serif;font-style:italic;
+      font-size:.78rem;letter-spacing:.28em;color:var(--gold);
+      text-transform:uppercase;
+      display:flex;align-items:center;gap:.8rem;
+      margin-bottom:2rem;
+    }
+    .sec-label::after{content:'';flex:1;height:1px;background:var(--rule);}
+
+    /* ── TOOL CARDS ── */
+    .tool-list{display:flex;flex-direction:column;gap:3px;}
+    .tool-card{
+      background:var(--ink2);
+      border:1px solid rgba(196,160,96,.12);
+      border-radius:3px;
+      padding:1.8rem 2rem;
+      position:relative;overflow:hidden;
+      transition:background .25s,border-color .25s;
+    }
+    .tool-card:hover{background:var(--ink3);border-color:rgba(196,160,96,.28);}
+    .tool-card::before{
+      content:'';position:absolute;top:0;left:0;right:0;height:2px;
+      background:linear-gradient(to right,var(--gold),var(--gold2));
+      transform:scaleX(0);transform-origin:left;
+      transition:transform .4s cubic-bezier(.4,0,.2,1);
+    }
+    .tool-card:hover::before{transform:scaleX(1);}
+
+    .tool-tag{
+      display:inline-block;
+      font-family:'Cormorant Garamond',serif;font-style:italic;
+      font-size:.68rem;letter-spacing:.16em;color:var(--gold);
+      border:1px solid rgba(196,160,96,.28);border-radius:2px;
+      padding:.18rem .65rem;background:rgba(196,160,96,.06);
+      margin-bottom:.9rem;
+    }
+    .tool-name{
+      font-family:'Shippori Mincho B1',serif;
+      font-size:1.05rem;font-weight:600;
+      letter-spacing:.07em;color:var(--cream);
+      margin-bottom:.6rem;
+    }
+    .tool-body{
+      font-size:.85rem;color:var(--warm);
+      line-height:1.9;letter-spacing:.03em;
+    }
+    .tool-result{
+      margin-top:.9rem;
+      padding:.8rem 1rem;
+      border-left:2px solid var(--gold);
+      background:rgba(196,160,96,.04);
+      font-size:.8rem;color:var(--warm);
+      line-height:1.8;
+    }
+    .tool-result-label{
+      font-family:'Cormorant Garamond',serif;font-style:italic;
+      font-size:.65rem;letter-spacing:.2em;color:var(--gold);
+      margin-bottom:.3rem;
+    }
+
+    /* ── COMPARE ── */
+    .compare-grid{
+      display:grid;grid-template-columns:repeat(3,1fr);
+      gap:10px;
+    }
+    @media(max-width:600px){.compare-grid{grid-template-columns:1fr;}}
+
+    .compare-card{
+      background:var(--ink2);
+      border:1px solid rgba(196,160,96,.12);
+      border-radius:3px;
+      padding:1.6rem 1.5rem;
+      display:flex;flex-direction:column;gap:.7rem;
+      transition:background .25s;
+    }
+    .compare-card:hover{background:var(--ink3);}
+    .compare-card--best{
+      border-color:rgba(196,160,96,.35);
+      border-top:2px solid var(--gold);
+      background:rgba(196,160,96,.05);
+    }
+    .compare-card--best:hover{background:rgba(196,160,96,.08);}
+
+    .compare-name{
+      font-family:'Shippori Mincho B1',serif;
+      font-size:1.05rem;font-weight:600;
+      letter-spacing:.08em;color:var(--cream);
+    }
+    .compare-badge{
+      display:inline-block;
+      font-family:'Cormorant Garamond',serif;font-style:italic;
+      font-size:.65rem;letter-spacing:.14em;
+      padding:.18rem .6rem;border-radius:2px;
+      align-self:flex-start;
+    }
+    .compare-badge--best{
+      color:var(--gold);border:1px solid rgba(196,160,96,.35);
+      background:rgba(196,160,96,.1);
+    }
+    .compare-badge--sub{
+      color:var(--muted);border:1px solid rgba(136,120,104,.2);
+      background:transparent;
+    }
+    .compare-desc{font-size:.78rem;color:var(--muted);line-height:1.75;}
+    .compare-note{
+      margin-top:1.4rem;
+      background:rgba(196,160,96,.045);
+      border:1px solid rgba(196,160,96,.16);
+      border-left:2px solid var(--gold);
+      border-radius:4px;
+      padding:1.2rem 1.35rem;
+    }
+    .compare-note-title{
+      font-family:'Shippori Mincho B1',serif;
+      font-size:.92rem;
+      font-weight:600;
+      letter-spacing:.06em;
+      color:var(--cream);
+      margin-bottom:.55rem;
+    }
+    .compare-note p{
+      font-size:.8rem;
+      line-height:1.9;
+      color:var(--warm);
+    }
+    .compare-note p + p{margin-top:.7rem;}
+
+    /* ── EXPLORATION MAP ── */
+    .map-lead{
+      font-size:.85rem;color:var(--warm);
+      line-height:1.9;margin-bottom:1.8rem;
+      max-width:640px;
+    }
+    .map-wrap{
+      background:linear-gradient(135deg,rgba(196,160,96,.08),rgba(82,118,123,.055));
+      border:1px solid rgba(196,160,96,.16);
+      border-radius:4px;
+      padding:1.2rem;
+      overflow:visible;
+    }
+    .map-scroller{
+      overflow:visible;
+    }
+    .explore-map{
+      display:block;
+      width:100%;
+      max-width:100%;
+      height:auto;
+      overflow:visible;
+    }
+    .map-node rect{
+      fill:rgba(14,13,11,.84);
+      stroke:rgba(196,160,96,.34);
+      stroke-width:1;
+      rx:6;
+    }
+    .map-node--ai rect{
+      fill:rgba(196,160,96,.105);
+      stroke:rgba(221,192,128,.48);
+    }
+    .map-node--human rect{
+      fill:rgba(82,118,123,.13);
+      stroke:rgba(126,165,162,.45);
+    }
+    .map-node--source rect{
+      fill:rgba(22,20,16,.9);
+      stroke:rgba(196,160,96,.2);
+    }
+    .map-title{
+      font-family:'Shippori Mincho B1',serif;
+      font-size:15px;font-weight:600;
+      letter-spacing:.05em;fill:var(--cream);
+    }
+    .map-small{
+      font-size:11px;letter-spacing:.04em;fill:var(--warm);
+    }
+    .map-label{
+      font-family:'Cormorant Garamond',serif;
+      font-size:13px;font-style:italic;
+      letter-spacing:.18em;fill:var(--gold);
+    }
+    .map-label--human{fill:#8eb8b5;}
+    .map-arrow{
+      fill:none;
+      stroke:rgba(221,192,128,.58);
+      stroke-width:1.4;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+    .map-arrow--human{stroke:rgba(142,184,181,.6);}
+    .map-divider{
+      stroke:rgba(142,184,181,.24);
+      stroke-dasharray:5 8;
+    }
+    .map-caption-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:8px;
+      margin-top:10px;
+    }
+    .map-caption{
+      border:1px solid rgba(196,160,96,.12);
+      background:rgba(14,13,11,.55);
+      border-radius:4px;
+      padding:.8rem .9rem;
+    }
+    .map-caption b{
+      display:block;
+      font-family:'Shippori Mincho B1',serif;
+      font-size:.78rem;
+      letter-spacing:.06em;
+      color:var(--cream);
+      margin-bottom:.25rem;
+    }
+    .map-caption span{
+      display:block;
+      font-size:.72rem;
+      line-height:1.65;
+      color:var(--muted);
+    }
+    .database-list{
+      margin-top:12px;
+      border:1px solid rgba(196,160,96,.12);
+      background:rgba(14,13,11,.52);
+      border-radius:4px;
+      padding:1rem 1.1rem;
+    }
+    .database-list-title{
+      font-family:'Cormorant Garamond',serif;
+      font-style:italic;
+      font-size:.72rem;
+      letter-spacing:.2em;
+      color:var(--gold);
+      margin-bottom:.55rem;
+    }
+    .database-list ul{
+      list-style:none;
+      display:flex;
+      flex-wrap:wrap;
+      gap:.45rem;
+    }
+    .database-list li{
+      font-family:'Shippori Mincho B1',serif;
+      font-size:.76rem;
+      line-height:1.4;
+      color:var(--warm);
+      border:1px solid rgba(196,160,96,.16);
+      background:rgba(196,160,96,.045);
+      border-radius:3px;
+      padding:.42rem .7rem;
+    }
+    @media(max-width:600px){
+      .map-wrap{padding:.8rem;}
+      .map-caption-grid{grid-template-columns:1fr;}
+      .map-title{font-size:13px;}
+      .map-small{font-size:10px;}
+    }
+
+    /* ── START LINKS ── */
+    .start-list{display:flex;flex-direction:column;gap:3px;}
+    .start-item{
+      display:grid;grid-template-columns:1fr auto;
+      align-items:center;gap:1.5rem;
+      padding:1.2rem 1.5rem;
+      background:var(--ink2);
+      border:1px solid rgba(196,160,96,.1);
+      border-radius:3px;
+      text-decoration:none;color:inherit;
+      transition:background .25s,border-color .25s;
+    }
+    .start-item:hover{background:var(--ink3);border-color:rgba(196,160,96,.3);}
+    .start-name{
+      font-family:'Shippori Mincho B1',serif;
+      font-size:.92rem;font-weight:600;
+      letter-spacing:.06em;color:var(--cream);margin-bottom:.2rem;
+    }
+    .start-desc{font-size:.75rem;color:var(--muted);line-height:1.6;}
+    .start-arr{color:rgba(196,160,96,.35);transition:color .25s,transform .25s;flex-shrink:0;}
+    .start-item:hover .start-arr{color:var(--gold);transform:translate(2px,-2px);}
+    .start-arr svg{width:13px;height:13px;}
+
+    /* ── FOOTER ── */
+    .footer{
+      position:relative;z-index:1;
+      border-top:1px solid var(--rule);
+      padding:2rem clamp(1.5rem,6vw,4rem);
+      display:flex;align-items:center;
+      justify-content:space-between;flex-wrap:wrap;gap:.75rem;
+      max-width:860px;margin:0 auto;
+    }
+    .footer-l{
+      font-family:'Cormorant Garamond',serif;font-style:italic;
+      font-size:.8rem;letter-spacing:.14em;color:var(--muted);
+    }
+    .footer-r{font-size:.68rem;color:var(--muted);text-align:right;}
+
+    /* ── REVEAL ── */
+    .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease;}
+    .reveal.in{opacity:1;transform:translateY(0);}
+    .d1{transition-delay:.06s;}.d2{transition-delay:.14s;}.d3{transition-delay:.22s;}
+
+    @media(max-width:540px){
+      .section{padding:2.5rem 1.2rem;}
+      .tool-card{padding:1.4rem 1.2rem;}
+      .compare-grid{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="cv"></canvas>
+
+<!-- ── HEADER ── -->
+<header class="page-header">
+  <a href="index.html" class="back-link">
+    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path d="M10 6H2M2 6l4-4M2 6l4 4"/>
+    </svg>
+    発表資料ページに戻る
+  </a>
+  <p class="page-kicker">Column · AI を研究に活かす</p>
+  <h1 class="page-title">エディション研究における<br>AI活用の可能性。</h1>
+  <p class="page-lead">本研究では、エディション研究の過程にAIを積極的に取り入れました。AIは判断や解釈を代行するものではありません。しかし、資料探索・整理・発表資料の作成において、研究者の作業を大きく支える可能性があります。</p>
+</header>
+
+<!-- ── TOOLS ── -->
+<section class="section">
+  <p class="sec-label reveal">使用したAIツール</p>
+  <div class="tool-list">
+
+    <div class="tool-card reveal d1">
+      <span class="tool-tag">Google</span>
+      <p class="tool-name">Gemini Deep Research</p>
+      <p class="tool-body">Googleが開発したAIです。Deep Research機能では、テーマを入力するだけで複数のウェブサイトを自動で横断調査し、レポートにまとめてくれます。通常の検索では見落としがちな専門的な資料も効率よく発見できる点が強みです。</p>
+      <div class="tool-result">
+        <p class="tool-result-label">今回の成果</p>
+        <p>OCVE・Gallica・MDZなど各データベースからの資料収集に活用し、膨大な文献の中から関連資料を効率的に絞り込むことができました。</p>
+      </div>
+    </div>
+
+    <div class="tool-card reveal d2">
+      <span class="tool-tag">OpenAI</span>
+      <p class="tool-name">ChatGPT / Codex</p>
+      <p class="tool-body">ChatGPTでは文章の作成・校正、アイデア出し、スライド構成の整理を行いました。CodexではHTML制作や繰り返し作業の自動化を行い、やりたいことを言葉で伝えながら作業を進めることができました。</p>
+      <div class="tool-result">
+        <p class="tool-result-label">今回の成果</p>
+        <p>発表スライドの構成整理、HTMLページの作成、繰り返し作業の効率化に活用しました。</p>
+      </div>
+    </div>
+
+    <div class="tool-card reveal d3">
+      <span class="tool-tag">Anthropic</span>
+      <p class="tool-name">Claude</p>
+      <p class="tool-body">Anthropicが開発したAIです。長い文章の読み込みや文書作成・コーディングが得意で、対話しながら作業を進められます。デザインの細かい調整から文言の相談まで、パートナーと一緒に作業しているような感覚で使えます。</p>
+      <div class="tool-result">
+        <p class="tool-result-label">今回の成果</p>
+        <p>配布資料の文章作成や、このサイトのデザイン・文言の相談に活用し、見せ方を対話しながら整えました。</p>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ── EXPLORATION MAP ── -->
+<section class="section">
+  <p class="sec-label reveal">資料探索マップ</p>
+  <p class="map-lead reveal">
+    AIは答えをそのまま出す道具ではなく、資料へたどり着くための案内役として使いました。候補探しはAIに任せ、原資料の確認と研究上の判断は人間が行いました。
+  </p>
+
+  <div class="map-wrap reveal d1">
+    <div class="map-scroller" aria-label="研究でAIを使った資料探索の流れ">
+      <svg class="explore-map" viewBox="0 0 860 730" role="img" aria-labelledby="mapTitle mapDesc">
+        <title id="mapTitle">資料探索マップ</title>
+        <desc id="mapDesc">研究テーマからAIへの質問、MDZ、Gallica、OCVE、IMSLP、RISM、Polonaなどの資料データベース、候補リスト化、原資料確認、発表資料化までの流れを示す図。</desc>
+        <defs>
+          <marker id="arrowGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="rgba(221,192,128,.72)"/>
+          </marker>
+          <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="rgba(142,184,181,.72)"/>
+          </marker>
+        </defs>
+
+        <text x="38" y="30" class="map-label">AI AS GUIDE TO SOURCES</text>
+        <text x="645" y="30" class="map-label map-label--human">HUMAN VERIFICATION</text>
+        <line x1="38" y1="565" x2="822" y2="565" class="map-divider"/>
+        <text x="38" y="588" class="map-small">ここから先は、研究者が原資料を見て判断する範囲</text>
+
+        <path class="map-arrow" marker-end="url(#arrowGold)" d="M250 89 H335"/>
+        <path class="map-arrow" marker-end="url(#arrowGold)" d="M525 89 H610"/>
+        <path class="map-arrow" marker-end="url(#arrowGold)" d="M705 126 C705 165 155 160 155 190"/>
+        <path class="map-arrow" marker-end="url(#arrowGold)" d="M705 126 C705 165 430 160 430 190"/>
+        <path class="map-arrow" marker-end="url(#arrowGold)" d="M705 126 V190"/>
+        <path class="map-arrow" marker-end="url(#arrowGold)" d="M705 126 C705 238 155 238 155 315"/>
+        <path class="map-arrow" marker-end="url(#arrowGold)" d="M705 126 C705 238 430 238 430 315"/>
+        <path class="map-arrow" marker-end="url(#arrowGold)" d="M705 126 C770 205 705 252 705 315"/>
+        <path class="map-arrow" marker-end="url(#arrowGold)" d="M155 272 C155 383 430 382 430 445"/>
+        <path class="map-arrow" marker-end="url(#arrowGold)" d="M430 272 C360 350 365 410 430 445"/>
+        <path class="map-arrow" marker-end="url(#arrowGold)" d="M705 272 C705 382 430 382 430 445"/>
+        <path class="map-arrow" marker-end="url(#arrowGold)" d="M155 397 C155 430 335 430 430 445"/>
+        <path class="map-arrow" marker-end="url(#arrowGold)" d="M430 397 V445"/>
+        <path class="map-arrow" marker-end="url(#arrowGold)" d="M705 397 C705 430 525 430 430 445"/>
+        <path class="map-arrow map-arrow--human" marker-end="url(#arrowBlue)" d="M430 521 C430 580 220 570 220 625"/>
+        <path class="map-arrow map-arrow--human" marker-end="url(#arrowBlue)" d="M345 664 H515"/>
+
+        <g class="map-node">
+          <rect x="60" y="52" width="190" height="74"/>
+          <text x="155" y="84" text-anchor="middle" class="map-title">研究テーマ</text>
+          <text x="155" y="106" text-anchor="middle" class="map-small">まず知りたいことを決める</text>
+        </g>
+
+        <g class="map-node map-node--ai">
+          <rect x="335" y="52" width="190" height="74"/>
+          <text x="430" y="82" text-anchor="middle" class="map-title">AIに質問する</text>
+          <text x="430" y="104" text-anchor="middle" class="map-small">普通の言葉で依頼する</text>
+        </g>
+
+        <g class="map-node map-node--ai">
+          <rect x="610" y="52" width="190" height="74"/>
+          <text x="705" y="82" text-anchor="middle" class="map-title">Gemini Deep Research</text>
+          <text x="705" y="104" text-anchor="middle" class="map-small">候補を広く探す</text>
+        </g>
+
+        <g class="map-node map-node--source">
+          <rect x="50" y="190" width="210" height="82"/>
+          <text x="155" y="238" text-anchor="middle" class="map-title">MDZ</text>
+          <text x="155" y="260" text-anchor="middle" class="map-small">Digitale Sammlungen</text>
+        </g>
+
+        <g class="map-node map-node--source">
+          <rect x="325" y="190" width="210" height="82"/>
+          <text x="430" y="238" text-anchor="middle" class="map-title">Gallica</text>
+          <text x="430" y="260" text-anchor="middle" class="map-small">BnF</text>
+        </g>
+
+        <g class="map-node map-node--source">
+          <rect x="600" y="190" width="210" height="82"/>
+          <text x="705" y="238" text-anchor="middle" class="map-title">OCVE</text>
+          <text x="705" y="260" text-anchor="middle" class="map-small">Online Chopin</text>
+        </g>
+
+        <g class="map-node map-node--source">
+          <rect x="50" y="315" width="210" height="82"/>
+          <text x="155" y="363" text-anchor="middle" class="map-title">IMSLP</text>
+          <text x="155" y="385" text-anchor="middle" class="map-small">Petrucci Music Library</text>
+        </g>
+
+        <g class="map-node map-node--source">
+          <rect x="325" y="315" width="210" height="82"/>
+          <text x="430" y="363" text-anchor="middle" class="map-title">RISM Online</text>
+          <text x="430" y="385" text-anchor="middle" class="map-small">Sources Musicales</text>
+        </g>
+
+        <g class="map-node map-node--source">
+          <rect x="600" y="315" width="210" height="82"/>
+          <text x="705" y="363" text-anchor="middle" class="map-title">Polona</text>
+          <text x="705" y="385" text-anchor="middle" class="map-small">Biblioteka Narodowa</text>
+        </g>
+
+        <g class="map-node map-node--ai">
+          <rect x="335" y="445" width="190" height="76"/>
+          <text x="430" y="477" text-anchor="middle" class="map-title">候補リスト化</text>
+          <text x="430" y="499" text-anchor="middle" class="map-small">資料名・所蔵先・要約を整理</text>
+        </g>
+
+        <g class="map-node map-node--human">
+          <rect x="95" y="625" width="250" height="76"/>
+          <text x="220" y="657" text-anchor="middle" class="map-title">原資料を確認</text>
+          <text x="220" y="679" text-anchor="middle" class="map-small">画像・書誌・出典を自分で見る</text>
+        </g>
+
+        <g class="map-node map-node--human">
+          <rect x="515" y="625" width="250" height="76"/>
+          <text x="640" y="657" text-anchor="middle" class="map-title">発表資料へ整理</text>
+          <text x="640" y="679" text-anchor="middle" class="map-small">スライド・配布資料・Webページ</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="map-caption-grid">
+      <p class="map-caption"><b>1. まず候補を出す</b><span>AIには「資料名・所蔵先・要約」を表で出してもらいました。</span></p>
+      <p class="map-caption"><b>2. そのまま信じない</b><span>AIの答えは出発点です。正しいかどうかは原資料で確認しました。</span></p>
+      <p class="map-caption"><b>3. 研究者が判断する</b><span>解釈、引用、結論は人間が責任を持って決めました。</span></p>
+    </div>
+
+    <div class="database-list">
+      <p class="database-list-title">DATABASES REFERENCED</p>
+      <ul>
+        <li>MDZ</li>
+        <li>Gallica</li>
+        <li>IMSLP / Petrucci Music Library</li>
+        <li>OCVE</li>
+        <li>RISM Online</li>
+        <li>Polona</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMPARE ── -->
+<section class="section">
+  <p class="sec-label reveal">Deep Research 比較</p>
+  <p style="font-size:.85rem;color:var(--warm);line-height:1.9;margin-bottom:1.8rem;" class="reveal">
+    3つのAIでDeep Research機能を試した結果をまとめました。用途によって得意・不得意があるため、目的に合わせて使い分けることが重要です。
+  </p>
+
+  <div class="compare-grid">
+
+    <div class="compare-card compare-card--best reveal d1">
+      <p class="compare-name">Gemini</p>
+      <span class="compare-badge compare-badge--best">今回最も優秀</span>
+      <p class="compare-desc">楽譜データベースの横断検索において、精度・速度ともに特に優れていました。専門的な音楽資料の調査に強みを発揮しました。</p>
+    </div>
+
+    <div class="compare-card reveal d2">
+      <p class="compare-name">ChatGPT</p>
+      <span class="compare-badge compare-badge--sub">今回は限定的</span>
+      <p class="compare-desc">情報の取りこぼしやハルシネーション（誤った情報の生成）が見られ、今回の音楽資料調査では成果が限定的でした。</p>
+    </div>
+
+    <div class="compare-card reveal d3">
+      <p class="compare-name">Claude</p>
+      <span class="compare-badge compare-badge--sub">今回は限定的</span>
+      <p class="compare-desc">情報の取りこぼしやハルシネーションが見られ、今回の音楽資料調査では成果が限定的でした。</p>
+    </div>
+
+  </div>
+
+  <div class="compare-note reveal d1">
+    <p class="compare-note-title">Geminiが有効だった理由</p>
+    <p>今回の調査でGemini Deep Researchが特に有効だった背景には、検索エンジンとの連携や、複数のウェブページを横断的に収集・整理する仕組みの違いが影響した可能性があります。MDZ、Gallica、OCVE、IMSLP、RISM Online、Polonaのような公開データベースを探索する場合、目的の資料ページへ到達しやすいかどうかが結果に大きく関わります。</p>
+    <p>ただし、この結果はAIそのものの総合的な優劣を示すものではありません。あくまで今回のエディション研究における資料探索という目的において、Gemini Deep Researchが最も適していたということです。</p>
+  </div>
+</section>
+
+<!-- ── START ── -->
+<section class="section">
+  <p class="sec-label reveal">使い始めるには</p>
+  <p style="font-size:.85rem;color:var(--warm);line-height:1.9;margin-bottom:1.8rem;" class="reveal">
+    どれも無料プランから始められます。まずは話しかけてみるだけで十分です。
+  </p>
+  <div class="start-list">
+
+    <a href="https://gemini.google.com/" target="_blank" rel="noopener" class="start-item reveal d1">
+      <div>
+        <p class="start-name">Gemini</p>
+        <p class="start-desc">google.com/gemini — Googleアカウントがあればすぐ使えます。Deep Researchは有料プランで利用できます。</p>
+      </div>
+      <div class="start-arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10L10 2M10 2H5M10 2V7"/></svg></div>
+    </a>
+
+    <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="start-item reveal d2">
+      <div>
+        <p class="start-name">ChatGPT</p>
+        <p class="start-desc">chatgpt.com — アカウント登録のみで無料利用できます。Deep Researchは有料プランで利用できます。</p>
+      </div>
+      <div class="start-arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10L10 2M10 2H5M10 2V7"/></svg></div>
+    </a>
+
+    <a href="https://claude.ai/" target="_blank" rel="noopener" class="start-item reveal d3">
+      <div>
+        <p class="start-name">Claude</p>
+        <p class="start-desc">claude.ai — アカウント登録のみで無料利用できます。長い文章の相談や文言の調整に使いやすいです。</p>
+      </div>
+      <div class="start-arr"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10L10 2M10 2H5M10 2V7"/></svg></div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <span class="footer-l">𝄞 &ensp;村越玲太 · Édition Research</span>
+  <div class="footer-r">© 2026 Reita Murakoshi</div>
+</footer>
+
+<script>
+/* ── CANVAS: 波打つ五線 ── */
+(function(){
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d');
+  let W, H, T = 0;
+  function resize(){ W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const STAVES = Array.from({length:5}, (_,i) => ({
+    baseY: H * (.1 + i * .18),
+    x:    -W * (1 + Math.random()),
+    spd:   .4 + Math.random() * .35,
+    amp:   5  + Math.random() * 8,
+    freq:  .004 + Math.random() * .003,
+    phase: Math.random() * Math.PI * 2,
+    alpha: .022 + Math.random() * .025,
+    gap:   9 + Math.random() * 2,
+  }));
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    T++;
+    STAVES.forEach((s,si) => {
+      s.x += s.spd * (1 + .3 * Math.sin(T * .008 + si));
+      if(s.x > W * .6){ s.x = -W*1.5; s.baseY = Math.random()*H*.88+H*.06; }
+      for(let li=0;li<5;li++){
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(196,160,96,${s.alpha})`;
+        ctx.lineWidth = .7;
+        let started = false;
+        for(let px=s.x; px<s.x+W*2.2; px+=4){
+          const wave = s.amp * Math.sin(px*s.freq+s.phase+T*.012);
+          const py = s.baseY + li*s.gap + wave;
+          if(!started){ctx.moveTo(px,py);started=true;}
+          else ctx.lineTo(px,py);
+        }
+        ctx.stroke();
+      }
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ── SCROLL REVEAL ── */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+  });
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
